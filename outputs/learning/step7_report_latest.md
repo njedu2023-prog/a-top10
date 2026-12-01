@@ -1,8 +1,8 @@
 # Step7 自学习报告（latest）
 
-- 生成时间：2026-11-30 19:21:03
+- 生成时间：2026-12-01 08:19:05
 - RunMode：auto_daily
-- Today：20261130
+- Today：20261201
 - LatestSnapshot：20261130
 - LabelUpperBound：20261130
 
