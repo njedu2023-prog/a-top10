@@ -10,24 +10,24 @@
   ],
   "model_kind": "lightgbm",
   "probability_is_calibrated": true,
-  "created_at_utc": "2026-12-01T00:19:05Z",
+  "created_at_utc": "2026-12-01T11:21:42Z",
   "calibration": {
     "method": "sigmoid",
     "split": "trailing_trade_dates",
     "unique_trade_dates": 150,
     "validation": {
-      "holdout_start": "20261109",
+      "holdout_start": "20261110",
       "holdout_days": 15,
-      "holdout_rows": 1028,
-      "brier": 0.21544355563337997,
-      "constant_base_rate_brier": 0.22958859486931868,
+      "holdout_rows": 1166,
+      "brier": 0.19370632901985355,
+      "constant_base_rate_brier": 0.20628175254323902,
       "p_at_1": 0.4,
-      "positive_rate": 0.30544747081712065
+      "positive_rate": 0.2701543739279588
     },
     "reason": "ok",
-    "calibration_start": "20261019",
-    "train_rows": 8603,
-    "calibration_rows": 1829,
+    "calibration_start": "20261020",
+    "train_rows": 8567,
+    "calibration_rows": 1978,
     "calibration_days": 30
   }
 }
