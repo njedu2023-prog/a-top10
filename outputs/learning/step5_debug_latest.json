@@ -1,5 +1,5 @@
 {
-  "trade_date": "20261201",
+  "trade_date": "20261202",
   "intraday_features_in_ml": [
     "limitup_quality_score",
     "intraday_quality_score",
@@ -24,10 +24,10 @@
     "auction_available_ratio": 1.0
   },
   "prob_source_counts": {
-    "hgb": 60
+    "hgb": 73
   },
   "probability_semantics_counts": {
-    "calibrated_probability": 60
+    "calibrated_probability": 73
   },
   "model_contracts": {
     "lr": {
