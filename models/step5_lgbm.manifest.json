@@ -10,7 +10,7 @@
   ],
   "model_kind": "lightgbm",
   "probability_is_calibrated": true,
-  "created_at_utc": "2026-12-07T11:23:14Z",
+  "created_at_utc": "2026-12-08T00:46:31Z",
   "calibration": {
     "method": "sigmoid",
     "split": "trailing_trade_dates",
