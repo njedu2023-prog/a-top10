@@ -1,11 +1,11 @@
 {
-  "trade_date": "20261207",
-  "prev_smooth": 0.4775,
+  "trade_date": "20261208",
+  "prev_smooth": 0.4992,
   "state": "neutral",
-  "score": 0.4775,
-  "weight": 0.8865,
+  "score": 0.55,
+  "weight": 0.8995,
   "inputs": {
-    "E1": 51,
+    "E1": 108,
     "E2": 0.0,
     "E3": 0
   }
