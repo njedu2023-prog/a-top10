@@ -7,66 +7,59 @@
   "auction_source": "auction_features.csv",
   "code_overlap_count": 98,
   "code_overlap_rate": 1.0,
-  "matched_count": 98,
-  "matched_rate": 1.0,
-  "valid_feature_count": 98,
-  "valid_feature_rate": 1.0,
-  "nondegenerate_features": [
-    "limitup_quality_score",
-    "intraday_risk_score",
-    "late_withdraw_score",
-    "reseal_score",
-    "seal_stability_score",
-    "open_board_count"
-  ],
+  "matched_count": 0,
+  "matched_rate": 0.0,
+  "valid_feature_count": 0,
+  "valid_feature_rate": 0.0,
+  "nondegenerate_features": [],
   "feature_distributions": {
     "limitup_quality_score": {
       "sample_count": 98,
-      "unique_count": 95,
+      "unique_count": 1,
       "upper_saturation_rate": 0.0,
-      "boundary_saturation_rate": 0.0,
-      "min": 0.372643,
-      "max": 0.825012
+      "boundary_saturation_rate": 1.0,
+      "min": 0.0,
+      "max": 0.0
     },
     "intraday_risk_score": {
       "sample_count": 98,
-      "unique_count": 70,
+      "unique_count": 1,
       "upper_saturation_rate": 0.0,
       "boundary_saturation_rate": 0.0,
-      "min": 0.07,
-      "max": 0.37124999999999997
+      "min": 0.75,
+      "max": 0.75
     },
     "late_withdraw_score": {
       "sample_count": 98,
-      "unique_count": 6,
+      "unique_count": 1,
       "upper_saturation_rate": 0.0,
-      "boundary_saturation_rate": 0.9387755102040817,
+      "boundary_saturation_rate": 1.0,
       "min": 0.0,
-      "max": 0.464846
+      "max": 0.0
     },
     "reseal_score": {
       "sample_count": 98,
-      "unique_count": 94,
+      "unique_count": 1,
       "upper_saturation_rate": 0.0,
-      "boundary_saturation_rate": 0.01020408163265306,
+      "boundary_saturation_rate": 1.0,
       "min": 0.0,
-      "max": 0.842812
+      "max": 0.0
     },
     "seal_stability_score": {
       "sample_count": 98,
-      "unique_count": 26,
+      "unique_count": 1,
       "upper_saturation_rate": 0.0,
-      "boundary_saturation_rate": 0.0,
-      "min": 0.078788,
-      "max": 0.8
+      "boundary_saturation_rate": 1.0,
+      "min": 0.0,
+      "max": 0.0
     },
     "open_board_count": {
       "sample_count": 98,
-      "unique_count": 4,
+      "unique_count": 1,
       "upper_saturation_rate": 0.0,
       "boundary_saturation_rate": 0.0,
       "min": 0.0,
-      "max": 3.0
+      "max": 0.0
     }
   },
   "feature_saturation_rates": {
@@ -97,28 +90,29 @@
   "auction_feature_saturation_rates": {
     "auction_strength_score": 0.030612244897959183
   },
-  "topn_matched_count": 10,
-  "topn_matched_rate": 1.0,
-  "missing_count": 0,
-  "missing_top10_count": 0,
-  "missing_reason_counts": {},
+  "topn_matched_count": 0,
+  "topn_matched_rate": 0.0,
+  "missing_count": 98,
+  "missing_top10_count": 10,
+  "missing_reason_counts": {
+    "degenerate_features": 98
+  },
   "risk_counts": {
-    "low": 93,
-    "medium": 1,
-    "high": 4,
+    "low": 0,
+    "medium": 98,
+    "high": 0,
     "extreme": 0
   },
   "default_value_counts": {
-    "quality_default": 0,
-    "reseal_default": 0,
+    "quality_default": 98,
+    "reseal_default": 98,
     "auction_default": 0
   },
   "risk_label_counts": {
-    "健康涨停": 90,
-    "回封偏弱": 6,
-    "多次炸板": 2
+    "分时缺失": 98,
+    "低置信": 98
   },
   "intraday_enabled": true,
   "fallback_policy": "neutral",
-  "fallback_used": false
+  "fallback_used": true
 }
