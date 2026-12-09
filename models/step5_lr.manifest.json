@@ -10,24 +10,24 @@
   ],
   "model_kind": "logistic",
   "probability_is_calibrated": true,
-  "created_at_utc": "2026-12-08T22:37:57Z",
+  "created_at_utc": "2026-12-09T11:18:54Z",
   "calibration": {
     "method": "sigmoid",
     "split": "trailing_trade_dates",
     "unique_trade_dates": 150,
     "validation": {
-      "holdout_start": "20261117",
+      "holdout_start": "20261118",
       "holdout_days": 15,
-      "holdout_rows": 1190,
-      "brier": 0.1912715868239939,
-      "constant_base_rate_brier": 0.20403863402200267,
+      "holdout_rows": 1255,
+      "brier": 0.18767795153409234,
+      "constant_base_rate_brier": 0.19907435265158213,
       "p_at_1": 0.6666666666666666,
-      "positive_rate": 0.2672268907563025
+      "positive_rate": 0.2597609561752988
     },
     "reason": "ok",
-    "calibration_start": "20261027",
-    "train_rows": 8516,
-    "calibration_rows": 2033,
+    "calibration_start": "20261028",
+    "train_rows": 8495,
+    "calibration_rows": 2093,
     "calibration_days": 30
   }
 }
