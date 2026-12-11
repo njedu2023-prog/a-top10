@@ -1,0 +1,4 @@
+﻿trade_date,target_trade_date,jq_code,target_weight,risk_budget,regime,reason
+20261211,20261214,000721.XSHE,0.3333333333333333,1.0,NEUTRAL,a_top10_probability_rank_1_3
+20261211,20261214,000030.XSHE,0.3333333333333333,1.0,NEUTRAL,a_top10_probability_rank_1_3
+20261211,20261214,603755.XSHG,0.3333333333333333,1.0,NEUTRAL,a_top10_probability_rank_1_3
