@@ -1,7 +1,7 @@
 {
-  "ts": "2026-12-11 19:16:33",
+  "ts": "2026-12-12 12:29:12",
   "run_mode": "auto_daily",
-  "today_yyyymmdd": "20261211",
+  "today_yyyymmdd": "20261212",
   "latest_snapshot_yyyymmdd": "20261211",
   "label_upper_bound_yyyymmdd": "20261211",
   "feature_history_file": "outputs/learning/feature_history.csv",
@@ -3369,7 +3369,7 @@
               "holdout_start": "20261120",
               "holdout_days": 15,
               "holdout_rows": 1304,
-              "brier": 0.19152086550360914,
+              "brier": 0.19152086550360917,
               "constant_base_rate_brier": 0.20262784015165736,
               "p_at_1": 0.6,
               "positive_rate": 0.26533742331288346

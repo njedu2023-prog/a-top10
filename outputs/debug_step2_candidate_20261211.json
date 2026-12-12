@@ -173,18 +173,18 @@
     "intraday_file_rows": 80,
     "auction_file_rows": 6118,
     "candidate_rows": 53,
-    "intraday_matched_rows": 53,
+    "intraday_matched_rows": 0,
     "auction_matched_rows": 53,
-    "missing_rows": 0,
-    "intraday_match_ratio": 1.0,
+    "missing_rows": 53,
+    "intraday_match_ratio": 0.0,
     "auction_match_ratio": 1.0,
     "missing_policy": "neutral",
     "missing_reason_count": {
-      "ok": 53
+      "degenerate_features": 53
     },
     "default_value_counts": {
-      "quality_default": 0,
-      "reseal_default": 0,
+      "quality_default": 53,
+      "reseal_default": 53,
       "auction_default": 0
     },
     "added_columns": [
