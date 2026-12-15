@@ -1,7 +1,7 @@
 {
-  "ts": "2026-12-14 19:23:56",
+  "ts": "2026-12-15 16:55:41",
   "run_mode": "auto_daily",
-  "today_yyyymmdd": "20261214",
+  "today_yyyymmdd": "20261215",
   "latest_snapshot_yyyymmdd": "20261214",
   "label_upper_bound_yyyymmdd": "20261214",
   "feature_history_file": "outputs/learning/feature_history.csv",
