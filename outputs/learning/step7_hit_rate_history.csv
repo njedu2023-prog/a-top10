@@ -216,4 +216,5 @@
 20261214,20261215,10,2,0.2,src=feature_history_v3;ranking=published_file:pred_top10_20261214.csv,published_file:pred_top10_20261214.csv,1,0,0.0,3,1,0.3333,5,2,0.4,10,2,0.2
 20261215,20261216,10,0,0.0,src=feature_history_v3;ranking=published_file:pred_top10_20261215.csv,published_file:pred_top10_20261215.csv,1,0,0.0,3,0,0.0,5,0,0.0,10,0,0.0
 20261216,20261217,10,4,0.4,src=feature_history_v3;ranking=published_file:pred_top10_20261216.csv,published_file:pred_top10_20261216.csv,1,0,0.0,3,2,0.6667,5,4,0.8,10,4,0.4
-20261217,20261218,10,,,pending_label;ranking=published_file:pred_top10_20261217.csv,published_file:pred_top10_20261217.csv,1,,,3,,,5,,,10,,
+20261217,20261218,10,2,0.2,src=feature_history_v3;ranking=published_file:pred_top10_20261217.csv,published_file:pred_top10_20261217.csv,1,0,0.0,3,0,0.0,5,0,0.0,10,2,0.2
+20261218,20261221,10,,,pending_label;ranking=published_file:pred_top10_20261218.csv,published_file:pred_top10_20261218.csv,1,,,3,,,5,,,10,,
