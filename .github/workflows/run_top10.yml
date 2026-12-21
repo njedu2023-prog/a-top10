@@ -2,7 +2,12 @@ name: Run Top10 Engine (Auto Daily)
 
 on:
   schedule:
-    - cron: "35 11 * * 1-5"
+    # Beijing 19:35. Keep the nominal weekday on delayed events.
+    - cron: "35 11 * * 1"
+    - cron: "35 11 * * 2"
+    - cron: "35 11 * * 3"
+    - cron: "35 11 * * 4"
+    - cron: "35 11 * * 5"
   workflow_dispatch:
     inputs:
       trade_date:
@@ -12,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -70,6 +76,7 @@ jobs:
       - name: Checkout engine repo (a-top10)
         uses: actions/checkout@v5
         with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || '' }}
           fetch-depth: 0
 
       - name: Setup Python
@@ -96,10 +103,19 @@ jobs:
       # Resolve trade_date (P0 gate: open_times & seal_amount required)
       - name: Resolve trade_date (manual or auto, with P0 gate)
         id: resolve_date
+        env:
+          MANUAL: ${{ github.event.inputs.trade_date || '' }}
+          SCHEDULE: ${{ github.event.schedule || '' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
 
-          MANUAL="${{ github.event.inputs.trade_date || '' }}"
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            echo "COMMIT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+            python -m tools.check_daily_top10
+            exit 0
+          fi
+
           if [ -n "$MANUAL" ]; then
             echo "Use manual trade_date=$MANUAL"
             trade_date_resolved="$(python -c "import re,sys; from datetime import datetime; from a_top10.config import is_a_share_trading_day, prev_a_share_trading_day; td=sys.argv[1]; print(td if re.fullmatch(r'\d{8}', td) and is_a_share_trading_day(td) else prev_a_share_trading_day(td if re.fullmatch(r'\d{8}', td) else datetime.now().strftime('%Y%m%d')))" "$MANUAL")"
@@ -164,6 +180,7 @@ jobs:
       # Sync ONLY the resolved trade_date directory into _warehouse (system contract)
       - name: Sync TOP3 snapshot to _warehouse (ONLY trade_date dir)
         id: sync_top3
+        if: steps.resolve_date.outputs.trade_date != ''
         run: |
           set -euo pipefail
 
@@ -198,6 +215,7 @@ jobs:
 
       # Debug: print header/columns for limit_list_d.csv (proof of sync)
       - name: Debug synced limit_list_d (header + columns)
+        if: steps.resolve_date.outputs.trade_date != ''
         run: |
           set -euo pipefail
 
@@ -211,6 +229,7 @@ jobs:
 
       # Quality gate (required files + key columns)
       - name: Quality gate (required files + key columns)
+        if: steps.resolve_date.outputs.trade_date != ''
         run: |
           set -euo pipefail
 
@@ -218,6 +237,9 @@ jobs:
           year="${trade_date:0:4}"
           snap_dir="${WAREHOUSE_ROOT}/${DATA_REPO}/${RAW_DIR}/${year}/${trade_date}"
 
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            python -m tools.check_daily_top10 "$snap_dir" "$trade_date"
+          fi
           missing_required=""
           for rf in $REQUIRED_FILES; do
             p="${snap_dir}/${rf}"
@@ -257,6 +279,7 @@ jobs:
       - name: Refresh calibrated models before ranking
         env:
           TRADE_DATE: ${{ steps.resolve_date.outputs.trade_date }}
+        if: steps.resolve_date.outputs.trade_date != ''
         run: |
           set -euo pipefail
           python -m a_top10.steps.step7_self_learning
@@ -277,6 +300,7 @@ jobs:
       - name: Run Top10 Engine
         env:
           TRADE_DATE: ${{ steps.resolve_date.outputs.trade_date }}
+        if: steps.resolve_date.outputs.trade_date != ''
         run: |
           set -euo pipefail
 
@@ -296,11 +320,13 @@ jobs:
       - name: Apply limit stage overlay
         env:
           TRADE_DATE: ${{ steps.resolve_date.outputs.trade_date }}
+        if: steps.resolve_date.outputs.trade_date != ''
         run: |
           set -euo pipefail
           python tools/apply_limit_stage_overlay.py
 
       - name: Validate published probability ranking
+        if: steps.resolve_date.outputs.trade_date != ''
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -331,11 +357,13 @@ jobs:
       - name: Run Step7 strict T+1 learning and evaluation
         env:
           TRADE_DATE: ${{ steps.resolve_date.outputs.trade_date }}
+        if: steps.resolve_date.outputs.trade_date != ''
         run: |
           set -euo pipefail
           python -m a_top10.steps.step7_self_learning
 
       - name: Validate Top1-3 JoinQuant export
+        if: steps.resolve_date.outputs.trade_date != ''
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -358,26 +386,27 @@ jobs:
           PY
 
       - name: Validate intraday refine artifacts
+        if: steps.resolve_date.outputs.trade_date != ''
         run: |
           set -euo pipefail
           python3 tools/check_intraday_refine.py --outputs outputs --trade-date "${{ steps.resolve_date.outputs.trade_date }}"
 
       # ✅ Stamp (single file overwrite)
-      - name: Stamp last run (always)
-        if: ${{ always() && steps.resolve_date.outputs.trade_date != '' }}
+      - name: Stamp last run
+        if: steps.resolve_date.outputs.trade_date != ''
         run: |
           set -euo pipefail
 
           td="${{ steps.resolve_date.outputs.trade_date }}"
           rid="${{ github.run_id }}"
-          sha="${{ github.sha }}"
+          sha="$COMMIT_SHA"
 
           mkdir -p outputs/learning
           echo "trade_date=${td} run_id=${rid} commit_sha=${sha} utc=$(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "outputs/learning/_last_run.txt"
 
       # ✅ Commit & push: outputs + models + _warehouse(today)
-      - name: Commit & push outputs + models + _warehouse(today) (always)
-        if: ${{ always() && steps.resolve_date.outputs.trade_date != '' }}
+      - name: Commit & push outputs + models + _warehouse(today)
+        if: steps.resolve_date.outputs.trade_date != ''
         run: |
           set -euo pipefail
 
@@ -400,5 +429,15 @@ jobs:
           fi
 
           git commit -m "auto: run top10 ${td} (run=${rid})"
-          git pull --rebase origin main
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            [ "$(date +%Y%m%d)" = "$td" ] || { echo "::error::Closing session expired"; exit 1; }
+            git fetch origin main
+            git diff --quiet HEAD^ origin/main -- outputs models _warehouse || {
+              echo "::error::Concurrent publication, refusing to replace it"
+              exit 1
+            }
+            git rebase origin/main
+          else
+            git pull --rebase origin main
+          fi
           git push
