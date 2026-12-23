@@ -1,18 +1,18 @@
 # Step3 Debug Report
 
-- trade_date: `20261222`
+- trade_date: `20261223`
 - rows: 30
-- snapshot_dir: `_warehouse/a-share-top3-data/data/raw/2026/20261222`
+- snapshot_dir: `_warehouse/a-share-top3-data/data/raw/2026/20261223`
 - snapshot_missing: `False`
 
 ## Files rows
 - daily.csv: 5575
 - daily_basic.csv: 5575
-- top_list.csv: 77
+- top_list.csv: 75
 - moneyflow_hsgt.csv: 1
-- limit_list_d.csv: 31
+- limit_list_d.csv: 32
 - limit_break_d.csv: 0
-- stk_limit.csv: 5660
+- stk_limit.csv: 5661
 
 ## Missing rate
 - close: 0.0000
@@ -46,7 +46,7 @@
 ## Nonzero rate
 - StrengthScore: 1.0000
 - limit_strength_raw: 1.0000
-- open_times: 0.5667
+- open_times: 0.6000
 - intraday_available: 1.0000
 - auction_available: 1.0000
 
@@ -61,17 +61,17 @@
 
 ```json
 {
-  "trade_date": "20261222",
+  "trade_date": "20261223",
   "step": "step3_strength_score_v3_closeout",
-  "snapshot_dir": "_warehouse/a-share-top3-data/data/raw/2026/20261222",
+  "snapshot_dir": "_warehouse/a-share-top3-data/data/raw/2026/20261223",
   "files": {
     "daily.csv": 5575,
     "daily_basic.csv": 5575,
-    "top_list.csv": 77,
+    "top_list.csv": 75,
     "moneyflow_hsgt.csv": 1,
-    "limit_list_d.csv": 31,
+    "limit_list_d.csv": 32,
     "limit_break_d.csv": 0,
-    "stk_limit.csv": 5660
+    "stk_limit.csv": 5661
   },
   "missing_rate": {
     "close": 0.0,
@@ -105,7 +105,7 @@
   "nonzero_rate": {
     "StrengthScore": 1.0,
     "limit_strength_raw": 1.0,
-    "open_times": 0.5666666666666667,
+    "open_times": 0.6,
     "intraday_available": 1.0,
     "auction_available": 1.0
   },
