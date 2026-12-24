@@ -1,43 +1,32 @@
 {
-  "ts": "2026-12-23 19:45:44",
+  "ts": "2026-12-24 19:30:29",
   "run_mode": "auto_daily",
-  "today_yyyymmdd": "20261223",
-  "latest_snapshot_yyyymmdd": "20261223",
-  "label_upper_bound_yyyymmdd": "20261223",
+  "today_yyyymmdd": "20261224",
+  "latest_snapshot_yyyymmdd": "20261224",
+  "label_upper_bound_yyyymmdd": "20261224",
   "feature_history_file": "outputs/learning/feature_history.csv",
   "latest_hit": {
-    "trade_date": "20261222",
-    "verify_date": "20261223",
+    "trade_date": "20261223",
+    "verify_date": "20261224",
     "topn": 10,
-    "hit": 3,
-    "hit_rate": 0.3,
-    "note": "src=feature_history_v3;ranking=published_file:pred_top10_20261222.csv",
-    "ranking_source": "published_file:pred_top10_20261222.csv",
+    "hit": 4,
+    "hit_rate": 0.4,
+    "note": "src=feature_history_v3;ranking=published_file:pred_top10_20261223.csv",
+    "ranking_source": "published_file:pred_top10_20261223.csv",
     "top1_n": 1,
     "top1_hit": 1,
     "top1_hit_rate": 1.0,
     "top3_n": 3,
-    "top3_hit": 1,
-    "top3_hit_rate": 0.3333,
+    "top3_hit": 2,
+    "top3_hit_rate": 0.6667,
     "top5_n": 5,
-    "top5_hit": 2,
-    "top5_hit_rate": 0.4,
+    "top5_hit": 3,
+    "top5_hit_rate": 0.6,
     "top10_n": 10,
-    "top10_hit": 3,
-    "top10_hit_rate": 0.3
+    "top10_hit": 4,
+    "top10_hit_rate": 0.4
   },
   "hit_rows_done_last10": [
-    {
-      "trade_date": "20261209",
-      "verify_date": "20261210",
-      "topn": 10,
-      "hit": 1,
-      "hit_rate": "0.1",
-      "top1_hit_rate": 1.0,
-      "top3_hit_rate": 0.3333,
-      "top5_hit_rate": 0.2,
-      "top10_hit_rate": 0.1
-    },
     {
       "trade_date": "20261210",
       "verify_date": "20261211",
@@ -136,32 +125,43 @@
       "top3_hit_rate": 0.3333,
       "top5_hit_rate": 0.4,
       "top10_hit_rate": 0.3
+    },
+    {
+      "trade_date": "20261223",
+      "verify_date": "20261224",
+      "topn": 10,
+      "hit": 4,
+      "hit_rate": "0.4",
+      "top1_hit_rate": 1.0,
+      "top3_hit_rate": 0.6667,
+      "top5_hit_rate": 0.6,
+      "top10_hit_rate": 0.4
     }
   ],
   "ranking_metrics": {
     "Top1": {
-      "trade_days": 220,
-      "sample_count": 220,
-      "hit_count": 109,
-      "hit_rate": 0.4955
+      "trade_days": 221,
+      "sample_count": 221,
+      "hit_count": 110,
+      "hit_rate": 0.4977
     },
     "Top3": {
-      "trade_days": 220,
-      "sample_count": 660,
-      "hit_count": 288,
-      "hit_rate": 0.4364
+      "trade_days": 221,
+      "sample_count": 663,
+      "hit_count": 290,
+      "hit_rate": 0.4374
     },
     "Top5": {
-      "trade_days": 220,
-      "sample_count": 1100,
-      "hit_count": 416,
-      "hit_rate": 0.3782
+      "trade_days": 221,
+      "sample_count": 1105,
+      "hit_count": 419,
+      "hit_rate": 0.3792
     },
     "Top10": {
-      "trade_days": 220,
-      "sample_count": 2200,
-      "hit_count": 700,
-      "hit_rate": 0.3182
+      "trade_days": 221,
+      "sample_count": 2210,
+      "hit_count": 704,
+      "hit_rate": 0.3186
     }
   },
   "batch_gate": {
@@ -2829,6 +2829,18 @@
         "turnover_rate_missing_rate": 0.0,
         "open_times_missing_rate": 0.0,
         "seal_amount_missing_rate": 0.0,
+        "mature_learnable_samples": 30,
+        "batch_quality_score": 94.0,
+        "pass": true,
+        "fail_reasons": []
+      },
+      "20261224": {
+        "StrengthScore_missing_rate": 0.0,
+        "ThemeBoost_missing_rate": 0.0,
+        "Probability_missing_rate": 0.0,
+        "turnover_rate_missing_rate": 0.0,
+        "open_times_missing_rate": 0.0,
+        "seal_amount_missing_rate": 0.0,
         "mature_learnable_samples": 0,
         "batch_quality_score": 72.9167,
         "pass": false,
@@ -3057,27 +3069,28 @@
       "20261217",
       "20261218",
       "20261221",
-      "20261222"
+      "20261222",
+      "20261223"
     ],
     "fail_dates": [
       "20260407",
-      "20261223"
+      "20261224"
     ],
-    "eligible_train_rows": 14801,
-    "eligible_positive_rows": 2790
+    "eligible_train_rows": 14831,
+    "eligible_positive_rows": 2798
   },
   "reject_reason_summary": {
-    "total_rows": 14924,
-    "learnable_rows": 14801,
-    "rejected_rows": 123,
+    "total_rows": 14982,
+    "learnable_rows": 14831,
+    "rejected_rows": 151,
     "top_reasons": [
       {
         "reason": "pending_next_snapshot",
-        "count": 123
+        "count": 151
       }
     ],
     "reasons": {
-      "pending_next_snapshot": 123
+      "pending_next_snapshot": 151
     },
     "trade_dates": {
       "20260407": {
@@ -3089,12 +3102,12 @@
           }
         ]
       },
-      "20261223": {
-        "rejected_rows": 30,
+      "20261224": {
+        "rejected_rows": 58,
         "top_reasons": [
           {
             "reason": "pending_next_snapshot",
-            "count": 30
+            "count": 58
           }
         ]
       }
@@ -3106,9 +3119,9 @@
     "trained": true,
     "updated": true,
     "detail": {
-      "train_rows": 14801,
-      "pos": 2790,
-      "neg": 12011,
+      "train_rows": 14831,
+      "pos": 2798,
+      "neg": 12033,
       "feature_coverage": 1.0,
       "level": "level3",
       "batch_gate_pass": true,
@@ -3332,14 +3345,15 @@
         "20261217",
         "20261218",
         "20261221",
-        "20261222"
+        "20261222",
+        "20261223"
       ],
       "fail_trade_dates": [
         "20260407",
-        "20261223"
+        "20261224"
       ],
-      "eligible_train_rows": 14801,
-      "eligible_positive_rows": 2790,
+      "eligible_train_rows": 14831,
+      "eligible_positive_rows": 2798,
       "step5_train_result": {
         "ok": true,
         "updated": true,
@@ -3349,8 +3363,8 @@
           "allow_model_update_raw": "auto",
           "allow_model_update": true,
           "level": "level3",
-          "mature_samples": 10195,
-          "positive_samples": 1983,
+          "mature_samples": 10143,
+          "positive_samples": 1972,
           "feature_coverage": 1.0,
           "formal_update_allowed": true,
           "trial_training_only": false,
@@ -3359,12 +3373,12 @@
           "updated": true,
           "reason": "formal_model_updated",
           "data_reason": "ok",
-          "eligible_trade_dates_count": 220,
+          "eligible_trade_dates_count": 221,
           "feature_mode": "core",
           "core_feature_coverage": 1.0,
-          "enhanced_feature_coverage": 0.8268058572129194,
-          "intraday_available_rate": 0.3300637567435017,
-          "auction_available_rate": 0.8237371260421775,
+          "enhanced_feature_coverage": 0.8319366393900555,
+          "intraday_available_rate": 0.33471359558316083,
+          "auction_available_rate": 0.8309178743961353,
           "features": [
             "StrengthScore",
             "ThemeBoost",
@@ -3378,18 +3392,18 @@
             "split": "trailing_trade_dates",
             "unique_trade_dates": 150,
             "validation": {
-              "holdout_start": "20261202",
+              "holdout_start": "20261203",
               "holdout_days": 15,
-              "holdout_rows": 789,
-              "brier": 0.16292140385143683,
-              "constant_base_rate_brier": 0.15973300739047988,
-              "p_at_1": 0.26666666666666666,
-              "positive_rate": 0.19898605830164764
+              "holdout_rows": 746,
+              "brier": 0.16310111593854373,
+              "constant_base_rate_brier": 0.16278371723034946,
+              "p_at_1": 0.3333333333333333,
+              "positive_rate": 0.2037533512064343
             },
             "reason": "ok",
-            "calibration_start": "20261111",
-            "train_rows": 8264,
-            "calibration_rows": 1931,
+            "calibration_start": "20261112",
+            "train_rows": 8258,
+            "calibration_rows": 1885,
             "calibration_days": 30
           },
           "path": "models/step5_lr.joblib"
@@ -3399,8 +3413,8 @@
           "allow_model_update_raw": "auto",
           "allow_model_update": true,
           "level": "level3",
-          "mature_samples": 10195,
-          "positive_samples": 1983,
+          "mature_samples": 10143,
+          "positive_samples": 1972,
           "feature_coverage": 1.0,
           "formal_update_allowed": true,
           "trial_training_only": false,
@@ -3409,12 +3423,12 @@
           "updated": true,
           "reason": "formal_model_updated",
           "data_reason": "ok",
-          "eligible_trade_dates_count": 220,
+          "eligible_trade_dates_count": 221,
           "feature_mode": "core",
           "core_feature_coverage": 1.0,
-          "enhanced_feature_coverage": 0.8268058572129194,
-          "intraday_available_rate": 0.3300637567435017,
-          "auction_available_rate": 0.8237371260421775,
+          "enhanced_feature_coverage": 0.8319366393900555,
+          "intraday_available_rate": 0.33471359558316083,
+          "auction_available_rate": 0.8309178743961353,
           "features": [
             "StrengthScore",
             "ThemeBoost",
@@ -3428,18 +3442,18 @@
             "split": "trailing_trade_dates",
             "unique_trade_dates": 150,
             "validation": {
-              "holdout_start": "20261202",
+              "holdout_start": "20261203",
               "holdout_days": 15,
-              "holdout_rows": 789,
-              "brier": 0.16140073586968226,
-              "constant_base_rate_brier": 0.15973300739047988,
-              "p_at_1": 0.5333333333333333,
-              "positive_rate": 0.19898605830164764
+              "holdout_rows": 746,
+              "brier": 0.16195885233343726,
+              "constant_base_rate_brier": 0.16278371723034946,
+              "p_at_1": 0.4666666666666667,
+              "positive_rate": 0.2037533512064343
             },
             "reason": "ok",
-            "calibration_start": "20261111",
-            "train_rows": 8264,
-            "calibration_rows": 1931,
+            "calibration_start": "20261112",
+            "train_rows": 8258,
+            "calibration_rows": 1885,
             "calibration_days": 30
           },
           "path": "models/step5_hgb.joblib"
@@ -3449,8 +3463,8 @@
           "allow_model_update_raw": "auto",
           "allow_model_update": true,
           "level": "level3",
-          "mature_samples": 10195,
-          "positive_samples": 1983,
+          "mature_samples": 10143,
+          "positive_samples": 1972,
           "feature_coverage": 1.0,
           "formal_update_allowed": true,
           "trial_training_only": false,
@@ -3459,12 +3473,12 @@
           "updated": true,
           "reason": "formal_model_updated",
           "data_reason": "ok",
-          "eligible_trade_dates_count": 220,
+          "eligible_trade_dates_count": 221,
           "feature_mode": "core",
           "core_feature_coverage": 1.0,
-          "enhanced_feature_coverage": 0.8268058572129194,
-          "intraday_available_rate": 0.3300637567435017,
-          "auction_available_rate": 0.8237371260421775,
+          "enhanced_feature_coverage": 0.8319366393900555,
+          "intraday_available_rate": 0.33471359558316083,
+          "auction_available_rate": 0.8309178743961353,
           "features": [
             "StrengthScore",
             "ThemeBoost",
@@ -3478,18 +3492,18 @@
             "split": "trailing_trade_dates",
             "unique_trade_dates": 150,
             "validation": {
-              "holdout_start": "20261202",
+              "holdout_start": "20261203",
               "holdout_days": 15,
-              "holdout_rows": 789,
-              "brier": 0.16114239801510633,
-              "constant_base_rate_brier": 0.15973300739047988,
-              "p_at_1": 0.4,
-              "positive_rate": 0.19898605830164764
+              "holdout_rows": 746,
+              "brier": 0.1612839555642126,
+              "constant_base_rate_brier": 0.16278371723034946,
+              "p_at_1": 0.5333333333333333,
+              "positive_rate": 0.2037533512064343
             },
             "reason": "ok",
-            "calibration_start": "20261111",
-            "train_rows": 8264,
-            "calibration_rows": 1931,
+            "calibration_start": "20261112",
+            "train_rows": 8258,
+            "calibration_rows": 1885,
             "calibration_days": 30
           },
           "path": "models/step5_lgbm.joblib"
