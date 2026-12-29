@@ -1,16 +1,16 @@
 # Step3 Debug Report
 
-- trade_date: `20261228`
-- rows: 41
-- snapshot_dir: `_warehouse/a-share-top3-data/data/raw/2026/20261228`
+- trade_date: `20261229`
+- rows: 52
+- snapshot_dir: `_warehouse/a-share-top3-data/data/raw/2026/20261229`
 - snapshot_missing: `False`
 
 ## Files rows
-- daily.csv: 5575
-- daily_basic.csv: 5575
-- top_list.csv: 78
+- daily.csv: 5576
+- daily_basic.csv: 5576
+- top_list.csv: 96
 - moneyflow_hsgt.csv: 1
-- limit_list_d.csv: 45
+- limit_list_d.csv: 60
 - limit_break_d.csv: 0
 - stk_limit.csv: 5662
 
@@ -46,12 +46,12 @@
 ## Nonzero rate
 - StrengthScore: 1.0000
 - limit_strength_raw: 1.0000
-- open_times: 0.3171
+- open_times: 0.5385
 - intraday_available: 1.0000
 - auction_available: 1.0000
 
 ## Strength quality distribution
-- A: 41
+- A: 52
 
 ## Duplicate contract columns after closeout
 - amount_x
@@ -61,15 +61,15 @@
 
 ```json
 {
-  "trade_date": "20261228",
+  "trade_date": "20261229",
   "step": "step3_strength_score_v3_closeout",
-  "snapshot_dir": "_warehouse/a-share-top3-data/data/raw/2026/20261228",
+  "snapshot_dir": "_warehouse/a-share-top3-data/data/raw/2026/20261229",
   "files": {
-    "daily.csv": 5575,
-    "daily_basic.csv": 5575,
-    "top_list.csv": 78,
+    "daily.csv": 5576,
+    "daily_basic.csv": 5576,
+    "top_list.csv": 96,
     "moneyflow_hsgt.csv": 1,
-    "limit_list_d.csv": 45,
+    "limit_list_d.csv": 60,
     "limit_break_d.csv": 0,
     "stk_limit.csv": 5662
   },
@@ -105,12 +105,12 @@
   "nonzero_rate": {
     "StrengthScore": 1.0,
     "limit_strength_raw": 1.0,
-    "open_times": 0.3170731707317073,
+    "open_times": 0.5384615384615384,
     "intraday_available": 1.0,
     "auction_available": 1.0
   },
   "quality_distribution": {
-    "A": 41
+    "A": 52
   },
   "duplicate_contract_cols_after_closeout": [
     "amount_x",

@@ -1,0 +1,124 @@
+{
+  "trade_date": "20261229",
+  "candidate_count": 52,
+  "topn_count": 10,
+  "intraday_rows": 116,
+  "auction_rows": 5681,
+  "auction_source": "auction_features.csv",
+  "code_overlap_count": 52,
+  "code_overlap_rate": 1.0,
+  "matched_count": 52,
+  "matched_rate": 1.0,
+  "valid_feature_count": 52,
+  "valid_feature_rate": 1.0,
+  "nondegenerate_features": [
+    "limitup_quality_score",
+    "intraday_risk_score",
+    "late_withdraw_score",
+    "reseal_score",
+    "seal_stability_score",
+    "open_board_count"
+  ],
+  "feature_distributions": {
+    "limitup_quality_score": {
+      "sample_count": 52,
+      "unique_count": 52,
+      "upper_saturation_rate": 0.0,
+      "boundary_saturation_rate": 0.0,
+      "min": 0.255271,
+      "max": 0.786379
+    },
+    "intraday_risk_score": {
+      "sample_count": 52,
+      "unique_count": 49,
+      "upper_saturation_rate": 0.0,
+      "boundary_saturation_rate": 0.0,
+      "min": 0.07,
+      "max": 0.45
+    },
+    "late_withdraw_score": {
+      "sample_count": 52,
+      "unique_count": 4,
+      "upper_saturation_rate": 0.0,
+      "boundary_saturation_rate": 0.9038461538461539,
+      "min": 0.0,
+      "max": 0.168612
+    },
+    "reseal_score": {
+      "sample_count": 52,
+      "unique_count": 51,
+      "upper_saturation_rate": 0.0,
+      "boundary_saturation_rate": 0.019230769230769232,
+      "min": 0.0,
+      "max": 0.803452
+    },
+    "seal_stability_score": {
+      "sample_count": 52,
+      "unique_count": 24,
+      "upper_saturation_rate": 0.0,
+      "boundary_saturation_rate": 0.0,
+      "min": 0.011714,
+      "max": 0.78
+    },
+    "open_board_count": {
+      "sample_count": 52,
+      "unique_count": 5,
+      "upper_saturation_rate": 0.0,
+      "boundary_saturation_rate": 0.0,
+      "min": 0.0,
+      "max": 7.0
+    }
+  },
+  "feature_saturation_rates": {
+    "limitup_quality_score": 0.0,
+    "intraday_risk_score": 0.0,
+    "late_withdraw_score": 0.0,
+    "reseal_score": 0.0,
+    "seal_stability_score": 0.0,
+    "open_board_count": 0.0
+  },
+  "auction_code_overlap_count": 52,
+  "auction_code_overlap_rate": 1.0,
+  "auction_valid_count": 52,
+  "auction_valid_rate": 1.0,
+  "auction_nondegenerate_features": [
+    "auction_strength_score"
+  ],
+  "auction_feature_distributions": {
+    "auction_strength_score": {
+      "sample_count": 52,
+      "unique_count": 49,
+      "upper_saturation_rate": 0.038461538461538464,
+      "boundary_saturation_rate": 0.038461538461538464,
+      "min": 0.034737173572574484,
+      "max": 1.0
+    }
+  },
+  "auction_feature_saturation_rates": {
+    "auction_strength_score": 0.038461538461538464
+  },
+  "topn_matched_count": 10,
+  "topn_matched_rate": 1.0,
+  "missing_count": 0,
+  "missing_top10_count": 0,
+  "missing_reason_counts": {},
+  "risk_counts": {
+    "low": 47,
+    "medium": 1,
+    "high": 4,
+    "extreme": 0
+  },
+  "default_value_counts": {
+    "quality_default": 0,
+    "reseal_default": 0,
+    "auction_default": 0
+  },
+  "risk_label_counts": {
+    "健康涨停": 39,
+    "回封偏弱": 9,
+    "多次炸板": 5
+  },
+  "intraday_enabled": true,
+  "fallback_policy": "neutral",
+  "fallback_used": false
+}
