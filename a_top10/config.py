@@ -50,6 +50,9 @@ A_SHARE_HOLIDAY_RANGES: Tuple[Tuple[str, str], ...] = (
     ("20260619", "20260621"),
     ("20260925", "20260927"),
     ("20261001", "20261007"),
+    # 2027 New Year: verified against DC20 committed SSE trade_cal_sse.csv
+    # 762cb0ff2aef3d689c6da1ed3eaf3a6d771fb11e (20261231 -> 20270104).
+    ("20270101", "20270103"),
 )
 
 
