@@ -1,9 +1,9 @@
 {
   "trade_date": "20261231",
-  "prev_smooth": 0.4891,
+  "prev_smooth": 0.545,
   "state": "neutral",
   "score": 0.545,
-  "weight": 0.8935,
+  "weight": 0.927,
   "inputs": {
     "E1": 78,
     "E2": 0.0,

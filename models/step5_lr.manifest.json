@@ -10,7 +10,7 @@
   ],
   "model_kind": "logistic",
   "probability_is_calibrated": true,
-  "created_at_utc": "2026-12-31T11:20:53Z",
+  "created_at_utc": "2026-12-31T11:33:36Z",
   "calibration": {
     "method": "sigmoid",
     "split": "trailing_trade_dates",
@@ -19,7 +19,7 @@
       "holdout_start": "20261210",
       "holdout_days": 15,
       "holdout_rows": 658,
-      "brier": 0.15541882005296168,
+      "brier": 0.15541882005296165,
       "constant_base_rate_brier": 0.15491495561375684,
       "p_at_1": 0.2,
       "positive_rate": 0.19148936170212766

@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-31 19:21:04",
+  "ts": "2026-12-31 19:33:42",
   "run_mode": "auto_daily",
   "today_yyyymmdd": "20261231",
   "latest_snapshot_yyyymmdd": "20261231",
@@ -3465,7 +3465,7 @@
               "holdout_start": "20261210",
               "holdout_days": 15,
               "holdout_rows": 658,
-              "brier": 0.15541882005296168,
+              "brier": 0.15541882005296165,
               "constant_base_rate_brier": 0.15491495561375684,
               "p_at_1": 0.2,
               "positive_rate": 0.19148936170212766
